@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "001",
+  "slug": "001-china-high-speed-rail",
+  "title": "中国高铁：市场如何换取能力",
+  "subtitle": "The Art of Strategic Negotiation",
+  "summary": "走进2004年，交换采购方与供应商角色，在七幕决策、商业收益模型与反事实实验中理解谈判权、市场设计和技术吸收。",
+  "category": "战略与谈判",
+  "tags": [
+    "BATNA",
+    "博弈论",
+    "技术转让",
+    "产业战略"
+  ],
+  "duration_minutes": 90,
+  "acts": 7,
+  "slide_count": 24,
+  "language": "zh-CN",
+  "version": "1.0.0",
+  "status": "preview",
+  "published_date": "2026-12-03",
+  "entry": "index.html",
+  "slides": "slides.pptx",
+  "slides_sha256": "bab758f6e349471344c2a240fafec591a29dae8766400747ca0b9b92681cc07a",
+  "html_sha256": "081133bcb812ec631f1383a0e36d699af52a32096d702beeadc389f707ceacac",
+  "sources": [
+    "https://sccei.fsi.stanford.edu/china-briefs/assessing-strengths-and-limitations-chinas-technology-transfer-policies",
+    "https://blogs.lse.ac.uk/businessreview/2016/10/13/chinas-highly-successful-demand-for-technology-transfer-in-high-speed-trains/"
+  ],
+  "disclaimer": "独立教学案例，非斯坦福官方课件；模拟收益与历史数据应明确区分。"
+}

@@ -1,0 +1,61 @@
+name: Validate and deploy Case Labs
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build.py --check
+      - run: python scripts/build.py
+      - name: Validate generated artifacts
+        run: |
+          python -c "import json,pathlib; p=pathlib.Path('dist'); a=json.loads((p/'catalog.json').read_text()); assert (p/'index.html').is_file(); assert all((p/'cases'/x['slug']/x['entry']).is_file() for x in a); assert all((p/'cases'/x['slug']/x['slides']).is_file() for x in a if x['slides_available'])"
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify homepage and catalog
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --fail --show-error --silent --location --retry 5 --retry-all-errors "$SITE_URL" -o /tmp/home.html
+          curl --fail --show-error --silent --location --retry 5 --retry-all-errors "${SITE_URL%/}/catalog.json" -o /tmp/catalog.json
+          python - <<'PY'
+          import hashlib,json,os,urllib.request
+          root=os.environ['SITE_URL'].rstrip('/')+'/'
+          for m in json.load(open('/tmp/catalog.json')):
+              base=root+'cases/'+m['slug']+'/'
+              for name,key in [(m['entry'],'html_sha256')]+([(m['slides'],'slides_sha256')] if m['slides_available'] else []):
+                  with urllib.request.urlopen(base+name, timeout=30) as response:
+                      assert hashlib.sha256(response.read()).hexdigest()==m[key], base+name
+          PY

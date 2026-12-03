@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "002",
+  "slug": "002-new-case",
+  "title": "新案例标题",
+  "subtitle": "English subtitle",
+  "summary": "教学摘要",
+  "category": "战略与谈判",
+  "tags": [
+    "主题"
+  ],
+  "duration_minutes": 90,
+  "acts": 7,
+  "slide_count": 24,
+  "language": "zh-CN",
+  "version": "1.0.0",
+  "status": "preview",
+  "published_date": "YYYY-MM-DD",
+  "entry": "index.html",
+  "slides": "slides.pptx",
+  "slides_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "html_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "sources": [
+    "https://example.com/"
+  ],
+  "disclaimer": "独立教学案例，非斯坦福官方课件；模拟收益与历史数据应明确区分。"
+}
