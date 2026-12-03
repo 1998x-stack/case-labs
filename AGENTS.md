@@ -25,3 +25,6 @@ Use primary sources where possible; record source URLs, dates, and what they sub
 
 ## Quality gates
 Unique IDs/slugs; required metadata and valid hashes; published artifacts must exist, PPTX must be a valid OOXML archive; relative URLs compatible with /case-labs/ base; build reproducibility; no dead download links. Do not change historical artifacts merely to hide a publication blocker.
+
+## Reusable authoring skill
+For new or revised immersive lessons, load [business-case-lab](.pi/skills/business-case-lab/SKILL.md). Use its shared blueprint, dual-artifact production and validation workflow; this repository contract governs paths and publication.

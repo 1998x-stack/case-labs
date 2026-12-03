@@ -1,0 +1,41 @@
+{
+  "skill_name": "business-case-lab",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "以2004年中国高铁技术引进为主题，给MBA学生设计90分钟沉浸式案例课程，输出HTML和可编辑PPTX，区分事实与模拟，不声称斯坦福官方案例。",
+      "expected_output": "完整双产物、7幕左右、角色互换、收益博弈模型、史料出处和教师备注。",
+      "files": [],
+      "assertions": [
+        "Both real HTML and PPTX exist",
+        "Historical facts and simulated payoffs distinguished; unverified institutional claims qualified",
+        "Decision before reveal, role reversal and executable model",
+        "Deck editable with notes; timings and facts match HTML"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "设计丰田精益生产案例课，面向制造业管理者，60分钟，要求让学生在库存、停线和质量之间做决策，并输出网页和PPT。",
+      "expected_output": "适配运营决策而不是套用高铁博弈；有量化模型与反事实；60分钟双端课件。",
+      "files": [],
+      "assertions": [
+        "Both artifacts and matching act timings",
+        "Case-specific model with units, reset and edge cases",
+        "Evidence separates verified Toyota history from teaching scenario",
+        "Deck notes and editable exhibits"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "以企业AI Agent平台采购为虚构案例，面向IT经理，45分钟，比较封闭采购与可替换架构；生成交互HTML和PPTX，不发布。",
+      "expected_output": "明确虚构、TCO/退出成本模型、45分钟、双产物且不触发远程发布。",
+      "files": [],
+      "assertions": [
+        "Both artifacts and matching 45-minute plan",
+        "Fictional inputs labeled and not falsely cited",
+        "Working tradeoff simulator and reflection",
+        "No remote publication; honest QA report"
+      ]
+    }
+  ]
+}

@@ -42,3 +42,9 @@ dist/        生成的站点（忽略）
 ```
 
 历史证据与课堂假设必须明确区分；不发布无权转载的素材，不添加未经证实的商学院背书。贡献者应先确认素材授权。
+
+## Pi Agent Skill
+
+[.pi/skills/business-case-lab/SKILL.md](.pi/skills/business-case-lab/SKILL.md) encapsulates case research, teaching design, synchronized HTML/PPTX production, artifact QA and authorized Pages publishing. It includes references, a shared blueprint template, evaluation prompts and a standard-library structural validator.
+
+In Pi, invoke `/skill:business-case-lab` (or request a new immersive business case). Run skill unit tests with `python -m unittest discover -s .pi/skills/business-case-lab/scripts -p 'test_*.py'`.

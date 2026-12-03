@@ -1,0 +1,89 @@
+{
+  "title": "",
+  "language": "zh-CN",
+  "audience": "",
+  "duration_minutes": 90,
+  "central_question": "",
+  "decision_date": "",
+  "objectives": [],
+  "roles": [
+    {
+      "id": "role-1",
+      "name": "",
+      "objectives": [],
+      "resources": [],
+      "constraints": [],
+      "alternatives": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "claim": "",
+      "status": "verified|disputed|interpretation|hypothetical",
+      "source_title": "",
+      "source_url": "",
+      "source_date": "",
+      "limitations": ""
+    }
+  ],
+  "acts": [
+    {
+      "id": "act-01",
+      "title": "",
+      "minutes": 8,
+      "role_id": "role-1",
+      "decision": {
+        "id": "D01",
+        "prompt": "",
+        "options": [
+          {
+            "id": "A",
+            "label": "",
+            "consequence": ""
+          },
+          {
+            "id": "B",
+            "label": "",
+            "consequence": ""
+          }
+        ]
+      },
+      "reveal": {
+        "evidence_ids": [
+          "E01"
+        ],
+        "explanation": ""
+      },
+      "cold_call": "",
+      "reflection": "",
+      "slide_numbers": []
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "X01",
+      "question": "",
+      "kind": "model|historical",
+      "inputs": [
+        {
+          "name": "",
+          "unit": "",
+          "default": 0,
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "formula": "",
+      "edge_cases": [],
+      "evidence_ids": [],
+      "limitations": ""
+    }
+  ],
+  "counterfactuals": [],
+  "debrief": [],
+  "transfer_task": "",
+  "assessment_rubric": [],
+  "source_notes": "",
+  "qa": []
+}

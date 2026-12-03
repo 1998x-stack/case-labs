@@ -1,0 +1,23 @@
+name: Skill structural tests
+on:
+  push:
+    paths:
+      - '.pi/skills/business-case-lab/**'
+      - '.github/workflows/skill-check.yml'
+  pull_request:
+    paths:
+      - '.pi/skills/business-case-lab/**'
+      - '.github/workflows/skill-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structural-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s .pi/skills/business-case-lab/scripts -p 'test_*.py' -v
+      - run: python scripts/build.py --check
